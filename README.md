@@ -10,13 +10,9 @@ A [Kiosk Satellite](https://github.com/jxlarrea/kiosk-satellite) plugin that pai
 
 ## Installation
 
-### Community Plugins (Recommended)
-
-Echo Zigbee router is listed in [Community Plugins](https://kiosksatellite.com/plugins/). Use the button below to open it in your Kiosk Satellite and install it.
+Use the button to open the plugin in your Kiosk Satellite and install it. It is not listed in Community Plugins yet.
 
 [![Install in Kiosk Satellite](https://kiosksatellite.com/img/badges/plugin-add.svg)](https://kiosksatellite.com/redirect/plugin/?repository=TRusselo/echo-zigbee-router)
-
-Or search for `Echo Zigbee router` in **Settings > Plugin Manager > Browse plugins** in Kiosk Satellite.
 
 ### Manual
 
