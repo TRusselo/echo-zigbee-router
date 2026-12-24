@@ -2,15 +2,28 @@
 
 A [Kiosk Satellite](https://github.com/jxlarrea/kiosk-satellite) plugin that pairs the Zigbee radio inside an Echo Plus (2nd gen) with your Zigbee network. The Echo then works as a router, which extends the network.
 
+> [!IMPORTANT]
+> **Installing the plugin is not enough.** The Echo's Zigbee radio needs different firmware first, and there is no ready-made file for it. You have to build the firmware on a Linux computer and upload it to the Echo over `adb`. Until then the Echo cannot pair and the plugin says that the radio does not answer.
+>
+> **[Build and upload the radio firmware](firmware/README.md)**
+
+## Setup, in order
+
+1. Install the [LineageOS image](https://github.com/TRusselo/lineageos-echo-plus-2-kiosk-satellite) on the Echo.
+2. [Build the radio firmware and upload it](firmware/README.md). This is most of the work: about 2 GB of free downloads, a few commands to build it and a few to upload it.
+3. [Install the plugin](#installation).
+4. Open the plugin's page and choose [**Pair**](#use).
+
 ## What you need
 
 - An Echo Plus (2nd gen) with the [LineageOS image](https://github.com/TRusselo/lineageos-echo-plus-2-kiosk-satellite), in a build that has `lidar-zigbeed`.
-- The matching router firmware in the Echo's Zigbee radio. You [build it yourself](firmware/README.md), from the source in this repository and Silicon Labs' free SDK. With other firmware the plugin says that the radio does not answer.
+- **Our router firmware on the Echo's Zigbee radio.** Amazon's own firmware does not work with this plugin. See [firmware](firmware/README.md).
+- A Linux x86-64 computer with `adb`, to build and upload that firmware.
 - For joining to open by itself: Zigbee2MQTT, and Home Assistant's MQTT integration.
 
 ## Installation
 
-Use the button to open the plugin in your Kiosk Satellite and install it. It is not listed in Community Plugins yet.
+Do the [radio firmware](firmware/README.md) first. Then use the button to open the plugin in your Kiosk Satellite and install it. It is not listed in Community Plugins yet.
 
 [![Install in Kiosk Satellite](https://kiosksatellite.com/img/badges/plugin-add.svg)](https://kiosksatellite.com/redirect/plugin/?repository=TRusselo/echo-zigbee-router)
 

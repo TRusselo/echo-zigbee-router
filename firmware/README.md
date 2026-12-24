@@ -2,7 +2,21 @@
 
 The plugin needs this firmware on the Echo Plus (2nd gen)'s radio, a Silicon Labs EFR32MG12. It joins and leaves networks when the plugin asks, and shows up in Zigbee2MQTT as `lidar-router`.
 
-There is no ready-made file to download. The firmware contains Silicon Labs' Zigbee stack, and their [license](https://www.silabs.com/about-us/legal/master-software-license-agreement) does not clearly allow sharing it on its own. This folder has the parts we wrote. You build the firmware with your own copy of their SDK, which is free.
+There is no ready-made file to download, so you build it yourself with Silicon Labs' free SDK. The steps are [Build](#build), then [Upload](#upload).
+
+## Why there is no download
+
+The finished `lidar-router.gbl` has Silicon Labs' code compiled into it. Their [license agreement](https://www.silabs.com/about-us/legal/master-software-license-agreement) (sections 4.2.5 and 5.1) does not clearly allow sharing that file on its own, and does not allow sharing their source files. The SDK's [License.txt](https://github.com/SiliconLabs/gecko_sdk/blob/v4.4.6/License.txt) says which files it covers. These are the main ones:
+
+| Silicon Labs file | What it is | How it gets in |
+| --- | --- | --- |
+| [`libzigbee-pro-stack.a`](https://github.com/SiliconLabs/gecko_sdk/blob/v4.4.6/protocol/zigbee/build/gcc/cortex-m4/zigbee-pro-stack/release_singlenetwork/libzigbee-pro-stack.a) | The Zigbee stack | Linked from your SDK |
+| [`libzigbee-source-route.a`](https://github.com/SiliconLabs/gecko_sdk/blob/v4.4.6/protocol/zigbee/build/gcc/cortex-m4/zigbee-source-route/release_singlenetwork/libzigbee-source-route.a) | The stack's routing | Linked from your SDK |
+| [`libnvm3_CM4_gcc.a`](https://github.com/SiliconLabs/gecko_sdk/blob/v4.4.6/platform/emdrv/nvm3/lib/libnvm3_CM4_gcc.a) | Storage of the network's settings | Linked from your SDK |
+| [`main.c`](https://github.com/SiliconLabs/gecko_sdk/blob/v4.4.6/protocol/zigbee/app/framework/scenarios/z3/ZigbeeMinimal/main.c) | The start of the program | `build.py` copies it from your SDK |
+| [`zcl_config.zap`](https://github.com/SiliconLabs/gecko_sdk/blob/v4.4.6/protocol/zigbee/app/framework/scenarios/z3/ZigbeeMinimal/config/zcl/zcl_config.zap) | The Zigbee settings | `build.py` copies it from your SDK and changes the device's type, maker and model |
+
+About 80 more of their source files are compiled in from the SDK. None of them are in this repository. Do not publish `firmware/out`, which has the results.
 
 ## What you need
 
@@ -11,7 +25,7 @@ A Linux x86-64 computer with Python 3, `make`, Java 17 or newer, `adb` and about
 | Download | Version used | SHA-256 |
 | --- | --- | --- |
 | [Gecko SDK](https://github.com/SiliconLabs/gecko_sdk/releases/download/v4.4.6/gecko-sdk.zip) | 4.4.6, no other | `57edbc21ec9f9aa37e2b3dc6f68bff0d3823f5abd421cb31bbdd0c5048ff0839` |
-| [slc](https://www.silabs.com/software-and-tools/simplicity-studio/configurator-command-line-interface), Silicon Labs' project tool | 5.11.0.0 | `5fc88e5f7e3a782a9181716bf173285d4794ea6d2282dde0c992179e3ab955f8` |
+| [slc_cli_linux.zip](https://www.silabs.com/documents/login/software/slc_cli_linux.zip), Silicon Labs' project tool. No login needed, whatever the address says | 5.11.0.0 | `5fc88e5f7e3a782a9181716bf173285d4794ea6d2282dde0c992179e3ab955f8` |
 | [ZAP](https://github.com/project-chip/zap/releases/download/v2024.05.23/zap-linux-x64.zip) | 2024.05.23 | `9f3e6cff67381a663b2a753abf1930bd33ccdfc1d87ee416e78d885a93b47d6c` |
 | [Arm GNU Toolchain](https://developer.arm.com/-/media/Files/downloads/gnu/12.2.rel1/binrel/arm-gnu-toolchain-12.2.rel1-x86_64-arm-none-eabi.tar.xz) | 12.2.Rel1 | `84be93d0f9e96a15addd490b6e237f588c641c8afdf90e7610a628007fc96867` |
 
@@ -38,8 +52,6 @@ The uploader also needs the [Android NDK](https://developer.android.com/ndk/down
    ```sh
    $NDK/toolchains/llvm/prebuilt/linux-x86_64/bin/armv7a-linux-androideabi28-clang -static -O2 -o firmware/out/zbflash firmware/zbflash.c
    ```
-
-`build.py` copies `main.c` and the Zigbee settings from the SDK's ZigbeeMinimal sample, because those are Silicon Labs' files. Do not publish `firmware/out`.
 
 ## Upload
 
