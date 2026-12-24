@@ -5,7 +5,7 @@ A [Kiosk Satellite](https://github.com/jxlarrea/kiosk-satellite) plugin that pai
 ## What you need
 
 - An Echo Plus (2nd gen) with the [LineageOS image](https://github.com/TRusselo/lineageos-echo-plus-2-kiosk-satellite), in a build that has `lidar-zigbeed`.
-- The matching router firmware in the Echo's Zigbee radio. With other firmware the plugin says that the radio does not answer.
+- The matching router firmware in the Echo's Zigbee radio. You [build it yourself](firmware/README.md), from the source in this repository and Silicon Labs' free SDK. With other firmware the plugin says that the radio does not answer.
 - For joining to open by itself: Zigbee2MQTT, and Home Assistant's MQTT integration.
 
 ## Installation
@@ -43,5 +43,15 @@ The plugin talks to the radio in the Echo and to your own Home Assistant, throug
 ## Build
 
 `python3 tools/test.py` runs the tests and `python3 tools/build.py` builds the package in `dist/`. Both need JDK 17 or newer and an Android SDK in `ANDROID_HOME`.
+
+The radio's firmware is built separately, see [firmware](firmware/README.md).
+
+## Related repositories
+
+| Repository | What it has |
+| --- | --- |
+| [lineageos-echo-plus-2-kiosk-satellite](https://github.com/TRusselo/lineageos-echo-plus-2-kiosk-satellite) | The LineageOS image. Its `lidar-zigbeed` connects the plugin to the radio |
+| [echo-plus-2-lineageos-kernel](https://github.com/TRusselo/echo-plus-2-lineageos-kernel) | The kernel, with the radio's serial port and its reset and boot lines |
+| [echo-plus-2-fastboot-twrp](https://github.com/TRusselo/echo-plus-2-fastboot-twrp) | The unlock, fastboot and TWRP |
 
 Made from jxlarrea's [plugin template](https://github.com/jxlarrea/kiosk-satellite-plugins), Apache-2.0.

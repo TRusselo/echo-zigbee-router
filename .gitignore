@@ -11,3 +11,6 @@ __pycache__/
 benchmarks/
 
 AGENTS.md
+# Built with Silicon Labs code, not ours to publish
+firmware/out/
+*.gbl
