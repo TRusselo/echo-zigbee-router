@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "id": "echo-zigbee-router",
+  "name": "Echo Zigbee router",
+  "version": "0.1.0",
+  "apiVersion": 1,
+  "minAndroidSdk": 28,
+  "minAppVersion": "2026.12.2",
+  "entryClass": "io.github.trusselo.echozigbee.ZigbeeRouterPlugin",
+  "description": "Pairs the Zigbee radio inside an Echo Plus (2nd gen) with your Zigbee network, where it works as a router. Needs the LineageOS image for the Echo Plus (2nd gen) and its router firmware in the radio.",
+  "author": "TRusselo",
+  "license": "Apache-2.0",
+  "headless": true,
+  "capabilities": ["entities", "ha"],
+  "settings": [
+    { "key": "openZigbee2mqtt", "title": "Open joining in Zigbee2MQTT", "type": "boolean", "default": true, "group": "Zigbee2MQTT",
+      "description": "Pair opens joining for 4 minutes through Home Assistant's MQTT integration. Any Zigbee device can join in that time. Turn it off to open joining yourself." },
+    { "key": "baseTopic", "title": "Zigbee2MQTT base topic", "type": "string", "default": "zigbee2mqtt", "group": "Zigbee2MQTT" }
+  ],
+  "buttons": [
+    { "id": "pair", "title": "Pair with a Zigbee network", "label": "Pair", "group": "Network",
+      "description": "Forgets the network the Echo is on and looks for an open one for 4 minutes.",
+      "confirm": { "title": "Pair now?", "message": "The Echo leaves the Zigbee network it is on, if any, and joins the first open one it finds.", "confirmLabel": "Pair" } },
+    { "id": "leave", "title": "Remove from the Zigbee network", "label": "Remove", "group": "Network",
+      "description": "The Echo leaves its network and stays off until you pair it again.",
+      "confirm": { "title": "Remove from the network?", "message": "Zigbee devices that reach your network through this Echo have to find another way.", "confirmLabel": "Remove" } }
+  ],
+  "commands": [
+    { "id": "pair", "title": "Pair Zigbee router" },
+    { "id": "leave", "title": "Remove Zigbee router" }
+  ]
+}
