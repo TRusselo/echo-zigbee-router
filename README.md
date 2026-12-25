@@ -10,7 +10,7 @@ A [Kiosk Satellite](https://github.com/jxlarrea/kiosk-satellite) plugin that pai
 ## Setup, in order
 
 1. Install the [LineageOS image](https://github.com/TRusselo/lineageos-echo-plus-2-kiosk-satellite) on the Echo.
-2. [Build the radio firmware and upload it](firmware/README.md). This is most of the work: about 2 GB of free downloads, a few commands to build it and a few to upload it.
+2. [Upload the radio firmware](firmware/README.md). This is most of the work: about 2 GB of free downloads, a few commands to build it and a few to upload it.
 3. [Install the plugin](#installation).
 4. Open the plugin's page and choose [**Pair**](#use).
 
