@@ -1,6 +1,6 @@
 # Router firmware for the Echo's Zigbee radio
 
-Download here https://github.com/TRusselo/echo-zigbee-router/blob/main/lidar-router.gbl
+Download [here ](https://github.com/TRusselo/echo-zigbee-router/blob/main/firmware/out/lidar-router.gbl)
 
 The plugin needs this firmware on the Echo Plus (2nd gen)'s radio, a Silicon Labs EFR32MG12. It joins and leaves networks when the plugin asks, and shows up in Zigbee2MQTT as `lidar-router`.
 
