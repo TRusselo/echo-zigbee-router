@@ -1,10 +1,27 @@
 # Router firmware for the Echo's Zigbee radio
 
+Download here https://github.com/TRusselo/echo-zigbee-router/blob/main/lidar-router.gbl
+
 The plugin needs this firmware on the Echo Plus (2nd gen)'s radio, a Silicon Labs EFR32MG12. It joins and leaves networks when the plugin asks, and shows up in Zigbee2MQTT as `lidar-router`.
 
-There is no ready-made file to download, so you build it yourself with Silicon Labs' free SDK. The steps are [Build](#build), then [Upload](#upload).
+There is a ready-made file to download, or build it yourself with Silicon Labs' free SDK. The steps are [Build](#build), then [Upload](#upload).
 
-## Why there is no download
+## Upload
+
+The Echo must run the [LineageOS image](https://github.com/TRusselo/lineageos-echo-plus-2-kiosk-satellite). This replaces the firmware on the radio. It does not touch the radio's bootloader, so a failed upload can be repeated.
+
+```sh
+adb root
+adb push firmware/out/lidar-router.gbl firmware/out/zbflash firmware/upload.sh /data/local/tmp/
+adb shell chmod 755 /data/local/tmp/zbflash
+adb shell sh /data/local/tmp/upload.sh lidar-router.gbl
+```
+
+Wait for `UPLOAD DONE`, then pair from the plugin's page. Uploading a newer build keeps the network the Echo is on.
+
+Booting Fire OS again puts Amazon's own firmware back on the radio.
+
+## To build from source
 
 The finished `lidar-router.gbl` has Silicon Labs' code compiled into it. Their [license agreement](https://www.silabs.com/about-us/legal/master-software-license-agreement) (sections 4.2.5 and 5.1) does not clearly allow sharing that file on its own, and does not allow sharing their source files. The SDK's [License.txt](https://github.com/SiliconLabs/gecko_sdk/blob/v4.4.6/License.txt) says which files it covers. These are the main ones:
 
@@ -53,20 +70,6 @@ The uploader also needs the [Android NDK](https://developer.android.com/ndk/down
    $NDK/toolchains/llvm/prebuilt/linux-x86_64/bin/armv7a-linux-androideabi28-clang -static -O2 -o firmware/out/zbflash firmware/zbflash.c
    ```
 
-## Upload
-
-The Echo must run the [LineageOS image](https://github.com/TRusselo/lineageos-echo-plus-2-kiosk-satellite). This replaces the firmware on the radio. It does not touch the radio's bootloader, so a failed upload can be repeated.
-
-```sh
-adb root
-adb push firmware/out/lidar-router.gbl firmware/out/zbflash firmware/upload.sh /data/local/tmp/
-adb shell chmod 755 /data/local/tmp/zbflash
-adb shell sh /data/local/tmp/upload.sh lidar-router.gbl
-```
-
-Wait for `UPLOAD DONE`, then pair from the plugin's page. Uploading a newer build keeps the network the Echo is on.
-
-Booting Fire OS again puts Amazon's own firmware back on the radio.
 
 ## Files
 
